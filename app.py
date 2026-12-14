@@ -73,9 +73,9 @@ with tab1:
     df['MAKER'] = df['MAKER'].str.replace("SEIWS", "SEWIS", regex=False)
     df['MAKER'] = df['MAKER'].str.replace("SEIWIS", "SEWIS", regex=False)
     df = pd.DataFrame(data)
-# Samakan Maker SEWIS jadi satu nama saja
-df['MAKER'] = df['MAKER'].str.strip().str.upper()
-df['MAKER'] = df['MAKER'].replace({"SEWIS": "PT. SEWIS", "PT SEWIS": "PT. SEWIS", "PT.SEWIS": "PT. SEWIS"})
+    # Samakan Maker SEWIS jadi satu nama saja
+    df['MAKER'] = df['MAKER'].str.strip().str.upper()
+    df['MAKER'] = df['MAKER'].replace({"SEWIS": "PT. SEWIS", "PT SEWIS": "PT. SEWIS", "PT.SEWIS": "PT. SEWIS"})
 
 c_f1, c_f2, c_f3 = st.columns(3)
     with c_f1: f_maker = st.multiselect("Filter Maker", options=sorted(df['MAKER'].unique()), default=sorted(df['MAKER'].unique()), key="m1")
