@@ -72,7 +72,6 @@ with tab1:
     # --- TAMBAHAN PENTING: Otomatis betulkan kalau masih ada SEIWS yang kelewat ---
     df['MAKER'] = df['MAKER'].str.replace("SEIWS", "SEWIS", regex=False)
     df['MAKER'] = df['MAKER'].str.replace("SEIWIS", "SEWIS", regex=False)
-
     df = pd.DataFrame(data)
 # Samakan Maker SEWIS jadi satu nama saja
 df['MAKER'] = df['MAKER'].str.strip().str.upper()
