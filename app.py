@@ -69,15 +69,9 @@ with tab1:
         {"NO": 30, "PART NAME": "O-RING", "PART NO": "07000-XXXX", "PROSES": "INJECTION RUBBER", "CUSTOMER": "PT. KMI", "MAKER": "SEWIS", "TARGET FINISH": "09/02/2027", "AKTUAL FINISH": "-", "KETERANGAN": "PARTIAL PO MATERIAL", "STATUS": "OPEN", "TOT REPAIR": 0, "DELAY": 0},
     ]
     df = pd.DataFrame(data)
-    # --- TAMBAHAN PENTING: Otomatis betulkan kalau masih ada SEIWS yang kelewat ---
-    df['MAKER'] = df['MAKER'].str.replace("SEIWS", "SEWIS", regex=False)
-    df['MAKER'] = df['MAKER'].str.replace("SEIWIS", "SEWIS", regex=False)
-    df = pd.DataFrame(data)
-    # Samakan Maker SEWIS jadi satu nama saja
-    df['MAKER'] = df['MAKER'].str.strip().str.upper()
-    df['MAKER'] = df['MAKER'].replace({"SEWIS": "PT. SEWIS", "PT SEWIS": "PT. SEWIS", "PT.SEWIS": "PT. SEWIS"})
-
-c_f1, c_f2, c_f3 = st.columns(3)
+   
+   
+   c_f1, c_f2, c_f3 = st.columns(3)
     with c_f1: f_maker = st.multiselect("Filter Maker", options=sorted(df['MAKER'].unique()), default=sorted(df['MAKER'].unique()), key="m1")
     with c_f2: f_status = st.multiselect("Filter Status", options=sorted(df['STATUS'].unique()), default=sorted(df['STATUS'].unique()), key="s1")
     with c_f3: f_cust = st.multiselect("Filter Customer", options=sorted(df['CUSTOMER'].unique()), default=sorted(df['CUSTOMER'].unique()), key="c1")
