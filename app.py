@@ -5,7 +5,6 @@ from datetime import datetime
 
 st.set_page_config(page_title="Moldshop Monitoring | Premium", page_icon="🏭", layout="wide")
 
-st.markdown("""
 <div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
     overflow-x: auto !important;
     flex-wrap: nowrap !important;
