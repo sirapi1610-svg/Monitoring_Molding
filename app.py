@@ -99,7 +99,7 @@ with tab1:
         st.plotly_chart(fig1, use_container_width=True)
     with c2:
         st.subheader("🏭 Project per Maker")
-        df_maker = df_f.groupby(['MAKER','STATUS']).size().reset_index(name='Count')
+        df_maker = df_f.groupby(['MAKER','STATUS']).size().reset_index(name='Total Item')
         fig2 = px.bar(df_maker, x='MAKER', y='Count', color='STATUS', barmode='group')
         fig2.update_layout(height=450, margin=dict(l=20, r=20, t=20, b=130), xaxis=dict(tickangle=-30), legend=dict(orientation="h", y=-0.35, x=0.5, xanchor="center"))
         st.plotly_chart(fig2, use_container_width=True)
