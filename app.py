@@ -15,8 +15,6 @@ div[data-testid="stTabs"] button[data-baseweb="tab"] {
     font-size: 13px !important;
     padding: 6px 10px !important;
 }
-</style>
-""", unsafe_allow_html=True)
     .main { background-color: #F6F7FB; }
     .block-container { padding-top: 1rem; }
     .header-box { background: linear-gradient(90deg, #0F2027 0%, #203A43 50%, #2C5364 100%); padding: 22px 28px; border-radius: 16px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
