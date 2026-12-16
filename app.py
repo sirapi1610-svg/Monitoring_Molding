@@ -100,7 +100,7 @@ with tab1:
     with c2:
         st.subheader("🏭 Project per Maker")
         df_maker = df_f.groupby(['MAKER','STATUS']).size().reset_index(name='count')
-        fig2 = px.bar(df_maker, x='MAKER', y='TOTAL ITEM', color='STATUS', barmode='group')
+        fig2 = px.bar(df_maker, x='MAKER', y='count', color='STATUS', barmode='group')
         fig2.update_layout(height=450, margin=dict(l=20, r=20, t=20, b=130), xaxis=dict(tickangle=-30), legend=dict(orientation="h", y=-0.35, x=0.5, xanchor="center"))
         st.plotly_chart(fig2, use_container_width=True)
     st.subheader(f"📋 Detail Project - Open Issue Request ({len(df_f)} Project)")
