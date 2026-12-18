@@ -154,6 +154,8 @@ with col_tombol:
     if st.button("➕ Tambah Data", type="primary", use_container_width=True):
         st.session_state.show_form = True
 
+batal = False
+simpan = False
 if st.session_state.get("show_form", False):
     with st.form("form_tambah_data", clear_on_submit=True):
         st.write("**Input Data Baru**")
