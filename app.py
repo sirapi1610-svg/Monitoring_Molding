@@ -27,7 +27,6 @@ def upload_ke_github(file_bytes, path):
         st.error(f"Gagal upload: {resp.status_code}")
         st.code(resp.text)
         st.stop()
-             st.error(f"Upload gagal {response.status_code}: {response.text}")
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
 
 def simpan_data(df):
