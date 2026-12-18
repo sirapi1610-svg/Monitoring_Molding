@@ -153,7 +153,11 @@ event = st.dataframe(
     hide_index=True,
     on_select="rerun",
     selection_mode="single-row",
-    key="tabel_project"
+    key="tabel_project",
+        column_config={
+        "GAMBAR": st.column_config.ImageColumn("GAMBAR", width="medium")
+    }
+)
 )
 
 # --- TOMBOL EDIT & HAPUS MUNCUL KALAU ADA BARIS DIKLIK ---
