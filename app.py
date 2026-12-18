@@ -140,6 +140,7 @@ if st.session_state.get("show_form", False):
             with col_batal:
                 batal = st.form_submit_button("❌ Batal", use_container_width=True)
             if batal:
+                st.session_state.show_form = False
                 st.rerun()
             if simpan:
                 data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": ""}
