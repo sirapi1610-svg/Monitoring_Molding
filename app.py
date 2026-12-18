@@ -142,10 +142,10 @@ if st.session_state.get("show_form", False):
             if batal:
                 st.rerun()
             if simpan:
-            data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": ""}
-            st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
-            st.session_state.show_form = False
-            st.rerun()
+                data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": ""}
+                st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
+                st.session_state.show_form = False
+                st.rerun()
 
 df_f = st.session_state.df_dashboard
 def color_status(val):
