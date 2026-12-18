@@ -168,7 +168,7 @@ event = st.dataframe(
 # --- TOMBOL EDIT & HAPUS MUNCUL KALAU ADA BARIS DIKLIK ---
 rows_terpilih = event.selection.rows
 
-if rows_terpilih:
+if rows_terpilih and rows_terpilih[0] < len(st.session_state.df_dashboard):
     idx = rows_terpilih[0]
     data = st.session_state.df_dashboard.iloc[idx]
     st.info(f"Terpilih: **{data['PART NAME']}** - {data['PART NO']}")
