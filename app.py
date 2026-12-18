@@ -22,7 +22,7 @@ def upload_ke_github(file_bytes, path):
     }
     if r.status_code == 200:
         data["sha"] = r.json()["sha"]
-        resp = requests.put(url, headers=HEADERS, json=data)
+    resp = requests.put(url, headers=HEADERS, json=data)
     if resp.status_code not in (200, 201):
         st.error(f"Gagal upload: {resp.status_code}")
         st.code(resp.text)
