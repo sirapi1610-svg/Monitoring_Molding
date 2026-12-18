@@ -3,6 +3,38 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from datetime import datetime
+import base64
+import io
+import requests
+
+TOKEN = st.secrets["GITHUB_TOKEN"]
+REPO = st.secrets["GITHUB_REPO"]
+BRANCH = st.secrets["GITHUB_BRANCH"]
+HEADERS = {"Authorization": f"Bearer {TOKEN}"}
+
+def upload_ke_github(file_bytes, path):
+    url = f"https://api.github.com/repos/{REPO}/contents/{path}"
+    r = requests.get(url, headers=HEADERS, params={"ref": BRANCH})
+    data = {
+        "message": f"upload {path}",
+        "content": base64.b64encode(file_bytes).decode(),
+        "branch": BRANCH,
+    }
+    if r.status_code == 200:
+        data["sha"] = r.json()["sha"]
+    requests.put(url, headers=HEADERS, json=data)
+    return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
+
+def simpan_data(df):
+    csv_bytes = df.to_csv(index=False).encode()
+    upload_ke_github(csv_bytes, "data_dashboard.csv")
+
+def ambil_data():
+    url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/data_dashboard.csv"
+    try:
+        return pd.read_csv(url)
+    except:
+        return pd.DataFrame()
 
 st.set_page_config(page_title="Moldshop Monitoring | Premium", page_icon="🏭", layout="wide")
 st.markdown("""
@@ -289,3 +321,31 @@ with tab2:
     st.download_button("📥 Download Sub Part ke Excel (CSV)", data=csv2, file_name="sub_part_new_item.csv", mime="text/csv")
 
 st.caption("© 2026 Moldshop Monitoring • Open Issue Request + Sub Part New Item 2.1 s/d 2.5 • Maker: SEWIS")
+st.divider()
+st.subheader("Tambah Project")
+
+nama = st.text_input("Nama project")
+gambar = st.file_uploader("Upload gambar", type=["png", "jpg", "jpeg"])
+file_lain = st.file_uploader("Upload file pendukung")
+
+if st.button("Simpan Project"):
+    link_gambar = ""
+    link_file = ""
+    if gambar is not None:
+        link_gambar = upload_ke_github(gambar.getvalue(), f"uploads/{gambar.name}")
+    if file_lain is not None:
+        link_file = upload_ke_github(file_lain.getvalue(), f"uploads/{file_lain.name}")
+    df = ambil_data()
+    baris_baru = pd.DataFrame([{
+        "nama": nama,
+        "gambar": link_gambar,
+        "file": link_file,
+    }])
+    df = pd.concat([df, baris_baru], ignore_index=True)
+    simpan_data(df)
+    st.success("Kesimpan permanen!")
+    st.rerun()
+
+st.subheader("Data Tersimpan")
+df = ambil_data()
+st.dataframe(df)
