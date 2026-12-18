@@ -131,7 +131,7 @@ if st.session_state.get("show_form", False):
             status = st.selectbox("STATUS", ["OPEN", "OPEN DELAY", "CLOSE", "CLOSE MONITORING", "PENDING"])
             target_finish = st.date_input("TARGET FINISH")
             keterangan = st.text_input("KETERANGAN")
-        gambar = st.file_uploader("📷 Upload Gambar Item", type=["jpg", "jpeg", "png"])
+            gambar = st.file_uploader("📷 Upload Gambar Item", type=["jpg", "jpeg", "png"])
             if gambar:
                 st.image(gambar, width=250)
             col_simpan, col_batal = st.columns(2)
