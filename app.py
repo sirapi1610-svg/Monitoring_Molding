@@ -145,9 +145,84 @@ def color_status(val):
         if "CLOSE" in str(val): return "background-color: #D1FAE5; color: #065F46; font-weight: 700"
         if "OVERDUE" in str(val): return "background-color: #FEE2E2; color: #991B1B; font-weight: 700"
         return "background-color: #DBEAFE; color: #1E40AF; font-weight: 700"
-st.dataframe(df_f.style.map(color_status, subset=['STATUS']), use_container_width=True, hide_index=True)
+# --- TABEL BISA DIKLIK ---
+event = st.dataframe(
+    df_f.style.map(color_status, subset=['STATUS']),
+    use_container_width=True,
+    hide_index=True,
+    on_select="rerun",
+    selection_mode="single-row",
+    key="tabel_project"
+)
 
-with tab2:
+# --- TOMBOL EDIT & HAPUS MUNCUL KALAU ADA BARIS DIKLIK ---
+rows_terpilih = event.selection.rows
+
+if rows_terpilih:
+    idx = rows_terpilih[0]
+    data = st.session_state.df_dashboard.iloc[idx]
+    st.info(f"Terpilih: **{data['PART NAME']}** - {data['PART NO']}")
+
+    col_edit, col_hapus = st.columns(2)
+    with col_edit:
+        if st.button("✏️ Edit / Tambah Gambar & File", type="primary", use_container_width=True):
+            st.session_state.mode_edit = True
+            st.session_state.idx_edit = idx
+    with col_hapus:
+        if st.button("🗑️ Hapus Project Ini", use_container_width=True):
+            st.session_state.mode_hapus = True
+            st.session_state.idx_edit = idx
+
+# --- FORM EDIT ---
+if st.session_state.get("mode_edit", False):
+    idx = st.session_state.idx_edit
+    data = st.session_state.df_dashboard.iloc[idx]
+    with st.form("form_edit"):
+        st.write(f"**Edit: {data['PART NAME']}**")
+        c1, c2 = st.columns(2)
+        with c1:
+            part_name = st.text_input("PART NAME", value=str(data["PART NAME"]))
+            part_no = st.text_input("PART NO", value=str(data["PART NO"]))
+            customer = st.text_input("CUSTOMER", value=str(data["CUSTOMER"]))
+            maker = st.text_input("MAKER", value=str(data["MAKER"]))
+        with c2:
+            status = st.selectbox("STATUS", ["OPEN", "OPEN DELAY", "CLOSE", "CLOSE MONITORING", "PENDING"])
+            keterangan = st.text_input("KETERANGAN", value=str(data["KETERANGAN"]))
+        gambar = st.file_uploader("📷 Tambah Gambar", type=["jpg", "jpeg", "png"])
+        file_lain = st.file_uploader("📎 Tambah File (PDF/Excel/dll)", type=["pdf", "xlsx", "xls", "docx"])
+        if gambar:
+            st.image(gambar, width=250)
+        if file_lain:
+            st.success(f"File terupload: {file_lain.name}")
+
+        if st.form_submit_button("💾 Simpan Perubahan", type="primary"):
+            st.session_state.df_dashboard.loc[idx, "PART NAME"] = part_name
+            st.session_state.df_dashboard.loc[idx, "PART NO"] = part_no
+            st.session_state.df_dashboard.loc[idx, "CUSTOMER"] = customer
+            st.session_state.df_dashboard.loc[idx, "MAKER"] = maker
+            st.session_state.df_dashboard.loc[idx, "STATUS"] = status
+            st.session_state.df_dashboard.loc[idx, "KETERANGAN"] = keterangan
+            st.session_state.mode_edit = False
+            st.rerun()
+
+# --- KONFIRMASI HAPUS ---
+if st.session_state.get("mode_hapus", False):
+    idx = st.session_state.idx_edit
+    data = st.session_state.df_dashboard.iloc[idx]
+    st.warning(f"Yakin hapus **{data['PART NAME']}**? Nggak bisa dibalikin.")
+    col_ya, col_batal = st.columns(2)
+    with col_ya:
+        if st.button("Ya, Hapus", type="primary", use_container_width=True):
+            st.session_state.df_dashboard = st.session_state.df_dashboard.drop(idx).reset_index(drop=True)
+            st.session_state.df_dashboard["NO"] = range(1, len(st.session_state.df_dashboard) + 1)
+            st.session_state.mode_hapus = False
+            st.rerun()
+    with col_batal:
+        if st.button("Batal", use_container_width=True):
+            st.session_state.mode_hapus = False
+            st.rerun()
+
+    with tab2:
     st.subheader("2.1 s/d 2.5 Sub Part New Item")
     data_sub = [
         {"NO": 1, "CUSTOMER": "PT. KOMATSU INDONESIA", "PART NAME": "SPRING", "PART NO": "568-50-12318", "SUB-PART": "PLAT A SPRING", "STOCK AFTER STD (Cm)": 10, "CODING SUB-PART": "PLATE A SPRING (568-50-12318-1)", "SUPPLIER": "PT. SINERGI INDONESIA JAYA", "TOOLING PROSES": "CLOSE", "MOLD CONDITION": "S/I", "QTY PTS": 0, "KETERANGAN": "NEW ITEM"},
