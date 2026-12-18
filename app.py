@@ -158,7 +158,6 @@ event = st.dataframe(
         "GAMBAR": st.column_config.ImageColumn("GAMBAR", width="medium")
     }
 )
-)
 
 # --- TOMBOL EDIT & HAPUS MUNCUL KALAU ADA BARIS DIKLIK ---
 rows_terpilih = event.selection.rows
