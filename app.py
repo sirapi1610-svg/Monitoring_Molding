@@ -222,7 +222,7 @@ if st.session_state.get("mode_hapus", False):
             st.session_state.mode_hapus = False
             st.rerun()
 
-    with tab2:
+with tab2:
     st.subheader("2.1 s/d 2.5 Sub Part New Item")
     data_sub = [
         {"NO": 1, "CUSTOMER": "PT. KOMATSU INDONESIA", "PART NAME": "SPRING", "PART NO": "568-50-12318", "SUB-PART": "PLAT A SPRING", "STOCK AFTER STD (Cm)": 10, "CODING SUB-PART": "PLATE A SPRING (568-50-12318-1)", "SUPPLIER": "PT. SINERGI INDONESIA JAYA", "TOOLING PROSES": "CLOSE", "MOLD CONDITION": "S/I", "QTY PTS": 0, "KETERANGAN": "NEW ITEM"},
