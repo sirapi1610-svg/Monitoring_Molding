@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 from datetime import datetime
 import base64
-import io
+import io 
 import requests
 
 TOKEN = st.secrets["GITHUB_TOKEN"]
@@ -27,6 +27,7 @@ def upload_ke_github(file_bytes, path):
         st.error(f"Gagal upload: {resp.status_code}")
         st.code(resp.text)
         st.stop()
+             st.error(f"Upload gagal {response.status_code}: {response.text}")
     return f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{path}"
 
 def simpan_data(df):
