@@ -104,12 +104,48 @@ with tab1:
         fig2 = px.bar(df_maker, x='MAKER', y='count', color='STATUS', barmode='group')
         fig2.update_layout(height=450, margin=dict(l=20, r=20, t=20, b=130), xaxis=dict(tickangle=-30), legend=dict(orientation="h", y=-0.35, x=0.5, xanchor="center"))
         st.plotly_chart(fig2, use_container_width=True)
-    st.subheader(f"📋 Detail Project - Open Issue Request ({len(df_f)} Project)")
-    def color_status(val):
+   # --- TOMBOL TAMBAH DATA ---
+if "df_dashboard" not in st.session_state:
+    st.session_state.df_dashboard = df_f.copy()
+if "GAMBAR" not in st.session_state.df_dashboard.columns:
+    st.session_state.df_dashboard["GAMBAR"] = ""
+
+col_judul, col_tombol = st.columns([4, 1])
+with col_judul:
+    st.subheader(f"📋 Detail Project - Open Issue Request ({len(st.session_state.df_dashboard)} Project)")
+with col_tombol:
+    if st.button("➕ Tambah Data", type="primary", use_container_width=True):
+        st.session_state.show_form = True
+
+if st.session_state.get("show_form", False):
+    with st.form("form_tambah_data", clear_on_submit=True):
+        st.write("**Input Data Baru**")
+        c1, c2 = st.columns(2)
+        with c1:
+            part_name = st.text_input("PART NAME *")
+            part_no = st.text_input("PART NO *")
+            customer = st.text_input("CUSTOMER")
+            maker = st.text_input("MAKER")
+        with c2:
+            status = st.selectbox("STATUS", ["OPEN", "OPEN DELAY", "CLOSE", "CLOSE MONITORING", "PENDING"])
+            target_finish = st.date_input("TARGET FINISH")
+            keterangan = st.text_input("KETERANGAN")
+        gambar = st.file_uploader("📷 Upload Gambar Item", type=["jpg", "jpeg", "png"])
+        if gambar:
+            st.image(gambar, width=250)
+        simpan = st.form_submit_button("💾 Simpan Data", type="primary")
+        if simpan:
+            data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": ""}
+            st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
+            st.session_state.show_form = False
+            st.rerun()
+
+df_f = st.session_state.df_dashboard
+def color_status(val):
         if "CLOSE" in str(val): return "background-color: #D1FAE5; color: #065F46; font-weight: 700"
         if "OVERDUE" in str(val): return "background-color: #FEE2E2; color: #991B1B; font-weight: 700"
         return "background-color: #DBEAFE; color: #1E40AF; font-weight: 700"
-    st.dataframe(df_f.style.map(color_status, subset=['STATUS']), use_container_width=True, hide_index=True)
+st.dataframe(df_f.style.map(color_status, subset=['STATUS']), use_container_width=True, hide_index=True)
 
 with tab2:
     st.subheader("2.1 s/d 2.5 Sub Part New Item")
