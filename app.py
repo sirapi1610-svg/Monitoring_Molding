@@ -179,14 +179,14 @@ if st.session_state.get("show_form", False):
                 st.session_state.show_form = False
                 st.rerun()
                 if simpan:
-            link_gambar = ""
-            if gambar is not None:
-                        link_gambar = upload_ke_github(gambar.getvalue(), f"uploads/{gambar.name}")
-            data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": link_gambar}
-            st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
-            simpan_data(st.session_state.df_dashboard)
-            st.session_state.show_form = False
-            st.rerun()
+                link_gambar = ""
+                if gambar is not None:
+                            link_gambar = upload_ke_github(gambar.getvalue(), f"uploads/{gambar.name}")
+                data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": link_gambar}
+                st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
+                simpan_data(st.session_state.df_dashboard)
+                st.session_state.show_form = False
+                st.rerun()
 
 df_f = st.session_state.df_dashboard
 def color_status(val):
