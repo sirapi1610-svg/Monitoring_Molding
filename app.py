@@ -332,29 +332,6 @@ with tab2:
 
 st.caption("© 2026 Moldshop Monitoring • Open Issue Request + Sub Part New Item 2.1 s/d 2.5 • Maker: SEWIS")
 st.divider()
-st.subheader("Tambah Project")
-
-nama = st.text_input("Nama project")
-gambar = st.file_uploader("Upload gambar", type=["png", "jpg", "jpeg"])
-file_lain = st.file_uploader("Upload file pendukung")
-
-if st.button("Simpan Project"):
-    link_gambar = ""
-    link_file = ""
-    if gambar is not None:
-        link_gambar = upload_ke_github(gambar.getvalue(), f"uploads/{gambar.name}")
-    if file_lain is not None:
-        link_file = upload_ke_github(file_lain.getvalue(), f"uploads/{file_lain.name}")
-    df = ambil_data()
-    baris_baru = pd.DataFrame([{
-        "nama": nama,
-        "gambar": link_gambar,
-        "file": link_file,
-    }])
-    df = pd.concat([df, baris_baru], ignore_index=True)
-    simpan_data(df)
-    st.success("Kesimpan permanen!")
-    st.rerun()
 
 st.subheader("Data Tersimpan")
 df = ambil_data()
