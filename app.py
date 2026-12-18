@@ -132,10 +132,16 @@ if st.session_state.get("show_form", False):
             target_finish = st.date_input("TARGET FINISH")
             keterangan = st.text_input("KETERANGAN")
         gambar = st.file_uploader("📷 Upload Gambar Item", type=["jpg", "jpeg", "png"])
-        if gambar:
-            st.image(gambar, width=250)
-        simpan = st.form_submit_button("💾 Simpan Data", type="primary")
-        if simpan:
+            if gambar:
+                st.image(gambar, width=250)
+            col_simpan, col_batal = st.columns(2)
+            with col_simpan:
+                simpan = st.form_submit_button("💾 Simpan Data", type="primary", use_container_width=True)
+            with col_batal:
+                batal = st.form_submit_button("❌ Batal", use_container_width=True)
+            if batal:
+                st.rerun()
+            if simpan:
             data_baru = {"NO": len(st.session_state.df_dashboard)+1, "PART NAME": part_name, "PART NO": part_no, "CUSTOMER": customer, "MAKER": maker, "STATUS": status, "TARGET FINISH": target_finish, "KETERANGAN": keterangan, "GAMBAR": ""}
             st.session_state.df_dashboard = pd.concat([st.session_state.df_dashboard, pd.DataFrame([data_baru])], ignore_index=True)
             st.session_state.show_form = False
