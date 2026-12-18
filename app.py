@@ -332,7 +332,3 @@ with tab2:
 
 st.caption("© 2026 Moldshop Monitoring • Open Issue Request + Sub Part New Item 2.1 s/d 2.5 • Maker: SEWIS")
 st.divider()
-
-st.subheader("Data Tersimpan")
-df = ambil_data()
-st.dataframe(df)
