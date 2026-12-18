@@ -1,3 +1,4 @@
+import base64
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -202,6 +203,11 @@ if st.session_state.get("mode_edit", False):
             st.session_state.df_dashboard.loc[idx, "MAKER"] = maker
             st.session_state.df_dashboard.loc[idx, "STATUS"] = status
             st.session_state.df_dashboard.loc[idx, "KETERANGAN"] = keterangan
+            if gambar:
+                if "GAMBAR" not in st.session_state.df_dashboard.columns:
+                    st.session_state.df_dashboard["GAMBAR"] = ""
+                encoded = base64.b64encode(gambar.getvalue()).decode()
+                st.session_state.df_dashboard.loc[idx, "GAMBAR"] = f"data:{gambar.type};base64,{encoded}"
             st.session_state.mode_edit = False
             st.rerun()
 
