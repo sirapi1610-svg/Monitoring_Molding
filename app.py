@@ -143,7 +143,8 @@ with tab1:
         st.plotly_chart(fig2, use_container_width=True)
    # --- TOMBOL TAMBAH DATA ---
 if "df_dashboard" not in st.session_state:
-    st.session_state.df_dashboard = df_f.copy()
+    df_csv = ambil_data()
+    st.session_state.df_dashboard = df_csv if not df_csv.empty else df.copy()
 if "GAMBAR" not in st.session_state.df_dashboard.columns:
     st.session_state.df_dashboard["GAMBAR"] = ""
 
