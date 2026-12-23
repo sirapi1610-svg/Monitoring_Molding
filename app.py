@@ -274,6 +274,7 @@ if st.session_state.get("mode_hapus", False):
         if st.button("Ya, Hapus", type="primary", use_container_width=True):
             st.session_state.df_dashboard = st.session_state.df_dashboard.drop(idx).reset_index(drop=True)
             st.session_state.df_dashboard["NO"] = range(1, len(st.session_state.df_dashboard) + 1)
+            simpan_data(st.session_state.df_dashboard)
             st.session_state.mode_hapus = False
             st.rerun()
     with col_batal:
