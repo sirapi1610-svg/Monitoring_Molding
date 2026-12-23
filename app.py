@@ -36,7 +36,7 @@ def simpan_data(df):
 def ambil_data():
     url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/data_dashboard.csv"
     try:
-        return pd.read_csv(url)
+        return pd.read_csv(url + "?t=" + str(int(pd.Timestamp.now().timestamp())))
     except:
         return pd.DataFrame()
 
